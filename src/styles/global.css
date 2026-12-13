@@ -45,9 +45,7 @@
     --marble: 50%;
 
     /* type */
-    --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
-    --font-body: 'Onest', 'Helvetica Neue', Arial, sans-serif;
-    --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    /* --font-display, --font-body and --font-mono come from the fonts in astro.config.mjs */
     --font-label: var(--font-mono);
     --label-size: 0.75rem;
     --label-track: 0.14em;

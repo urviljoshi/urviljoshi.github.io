@@ -14,7 +14,7 @@ import { work, sideProjects, monthYear, duration } from '../data/content';
                 <a href={w.href} target="_blank" rel="noopener" class="feature card orbit" data-reveal data-spotlight data-tilt>
                     <div class="feature-top">
                         <span class="feature-logo" data-depth="16">
-                            <img src={w.logo} alt="" loading="lazy" />
+                            <img src={w.logo} alt="" width={w.logoSize[0]} height={w.logoSize[1]} loading="lazy" decoding="async" />
                         </span>
                         <span class="feature-when mono">
                             {monthYear(w.start)} &ndash; {monthYear(w.end)}

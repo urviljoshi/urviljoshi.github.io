@@ -11,7 +11,6 @@ export const person = {
     role: 'Software Engineer II',
     company: 'HARMAN International',
     email: 'urvvil08@gmail.com',
-    phone: '+91 7568965601',
     resume: '/assets/resume.pdf',
     portrait: '/images/profile.webp',
     portraitShare: '/images/profile-640.jpg',
@@ -85,7 +84,8 @@ export const skills = [
     { group: 'Frameworks', items: ['Spring Boot', 'Spring Data', 'Spring Security', 'Spring MVC', 'Hibernate', 'Project Reactor'] },
     { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Apache Kafka'] },
     { group: 'Platform', items: ['Microservices', 'REST APIs', 'Docker', 'Keycloak', 'Swagger'] },
-    { group: 'Tooling', items: ['Maven', 'Git', 'Claude Code', 'AI agents'] }
+    { group: 'Agentic development', items: ['Claude Code', 'Codex', 'GitHub Copilot', 'Spec-driven development', 'MCP'] },
+    { group: 'Tooling', items: ['Maven', 'Git'] }
 ];
 
 export const work = [
@@ -95,6 +95,7 @@ export const work = [
         start: '2022-10',
         end: null,
         logo: '/images/projects/harman-ignite.png',
+        logoSize: [316, 160],
         href: 'https://car.harman.com/solutions/automotive-engineering-services',
         blurb: 'A connected-car platform providing automotive solutions and services to carmakers.',
         tags: ['Java', 'Spring Boot', 'Microservices']
@@ -105,6 +106,7 @@ export const work = [
         start: '2018-02',
         end: '2022-10',
         logo: '/images/projects/mosip.png',
+        logoSize: [280, 280],
         href: 'https://www.mosip.io/',
         blurb: 'Modular Open Source Identity Platform. Countries use it to build foundational digital ID systems without vendor lock-in. Nearly five years on its core services.',
         tags: ['Java', 'Spring Boot', 'Kafka', 'Keycloak']
@@ -137,17 +139,23 @@ export const awards = [
         title: 'Outstanding Contribution',
         issuer: 'MOSIP',
         note: 'Presented by Dame Wendy Hall for contribution to MOSIP.',
-        image: '/images/awards/mosip-contribution.jpg'
+        image: '/images/awards/mosip-contribution.webp',
+        width: 800,
+        height: 600
     },
     {
         title: 'Outstanding Performance Award',
         issuer: 'Mindtree',
-        image: '/images/awards/outstanding.jpg'
+        image: '/images/awards/outstanding.webp',
+        width: 800,
+        height: 400
     },
     {
         title: 'Star Award',
         issuer: 'Mindtree',
-        image: '/images/awards/star.jpg'
+        image: '/images/awards/star.webp',
+        width: 800,
+        height: 320
     }
 ];
 

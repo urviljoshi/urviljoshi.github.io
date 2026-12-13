@@ -33,6 +33,9 @@ const MAX_SHORTS = 12;
 
 const UA = 'Mozilla/5.0 (compatible; urvil.dev feed builder)';
 
+// A feed or thumbnail that hangs is treated as down, so CI never stalls on it
+const TIMEOUT_MS = 15_000;
+
 /* ---------------- tiny XML helpers ---------------- */
 
 const decode = (s = '') =>
@@ -77,7 +80,10 @@ const attr = (xml, name, key) => {
 };
 
 async function get(url) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml, */*' } });
+    const res = await fetch(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/xml, text/xml, */*' },
+        signal: AbortSignal.timeout(TIMEOUT_MS)
+    });
     if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
     return res.text();
 }
@@ -175,7 +181,10 @@ async function syncThumbnails(items) {
         let saved = false;
         for (const name of spec.sources) {
             try {
-                const res = await fetch(`https://i.ytimg.com/vi/${v.id}/${name}`, { headers: { 'User-Agent': UA } });
+                const res = await fetch(`https://i.ytimg.com/vi/${v.id}/${name}`, {
+                    headers: { 'User-Agent': UA },
+                    signal: AbortSignal.timeout(TIMEOUT_MS)
+                });
                 if (!res.ok) continue;
                 const raw = Buffer.from(await res.arrayBuffer());
                 const out = sharp

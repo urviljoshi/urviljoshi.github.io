@@ -13,7 +13,7 @@ import { awards, certifications, education, monthYear } from '../data/content';
             {awards.map((a) => (
                 <figure class="award card" data-spotlight data-tilt>
                     <div class="award-img">
-                        <img src={a.image} alt={a.title} loading="lazy" data-parallax />
+                        <img src={a.image} alt={a.title} width={a.width} height={a.height} loading="lazy" decoding="async" data-parallax />
                     </div>
                     <figcaption class="award-cap">
                         <span class="label">{a.issuer}</span>

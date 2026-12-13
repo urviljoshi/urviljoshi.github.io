@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found | Urvil Joshi" description="This page does not exist." noindex>
+    <main id="main" class="lost">
+        <div class="wrap lost-inner">
+            <p class="label">Error 404</p>
+            <h1 class="lost-title">Nothing <em>here</em>.</h1>
+            <p class="lost-lede">The page you were looking for has moved, or never existed.</p>
+            <a href="/" class="btn btn-primary">
+                Back to the homepage <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    .lost {
+        min-height: 100svh;
+        display: grid;
+        align-items: center;
+    }
+
+    .lost-inner {
+        display: grid;
+        gap: 24px;
+        justify-items: start;
+        padding-block: 96px;
+    }
+
+    .lost-title {
+        font-family: var(--font-display);
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-size: clamp(3.5rem, 12vw, 9rem);
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+    }
+
+    .lost-title em {
+        font-style: normal;
+        color: var(--accent);
+    }
+
+    .lost-lede {
+        color: var(--muted);
+        max-width: 36ch;
+        font-size: 1.125rem;
+    }
+</style>
